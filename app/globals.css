@@ -299,6 +299,33 @@ p {
   display: flex;
   align-items: center;
   border-bottom: 1px solid rgba(39, 45, 45, 0.08);
+  /* le ancore atterrano sotto la navbar sticky */
+  scroll-margin-top: 64px;
+}
+
+/* Indice delle categorie FAQ */
+.a2-faq-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 40px;
+}
+
+.a2-faq-anchor {
+  text-decoration: none;
+  border: 1px solid #276fbf;
+  color: #276fbf;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.a2-faq-anchor:hover {
+  background: #276fbf;
+  color: #ffffff;
 }
 
 .a2-faq-screen:last-child {

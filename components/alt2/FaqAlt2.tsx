@@ -20,11 +20,18 @@ const arrowPill = (
   </span>
 );
 
+// Slug delle categorie per le ancore (#faq-ammissibilita, ecc.)
+const slugs = [
+  "ammissibilita",
+  "importi-e-lavori",
+  "domanda-e-documenti",
+  "graduatoria-e-iter",
+];
+
 /**
- * Clone della variante "schermate" delle FAQ per la pagina di lavoro
- * /alternativa-2. Classi CSS proprie (a2-*) per non impattare /alternativa.
- * Una schermata (~100vh) per categoria; un solo elemento aperto alla volta.
- * Sfondo unico fixed per tutta la sezione (bg-orizz-7).
+ * FAQ della home: una schermata (~100vh) per categoria, un solo elemento
+ * aperto alla volta, sfondo unico fixed (bg-orizz-7) su desktop.
+ * Ogni categoria ha un'ancora; sotto il titolo c'è l'indice delle categorie.
  */
 export default function FaqAlt2() {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -32,7 +39,11 @@ export default function FaqAlt2() {
   return (
     <section id="faq" className="a2-faq-section">
       {faqData.map((g, gi) => (
-        <div key={g.title} className="a2-faq-screen">
+        <div
+          key={g.title}
+          id={`faq-${slugs[gi]}`}
+          className="a2-faq-screen"
+        >
           <div className="wrap-narrow" style={{ width: "100%" }}>
             {gi === 0 && (
               <>
@@ -40,10 +51,21 @@ export default function FaqAlt2() {
                   Domande frequenti
                 </h2>
                 <p
-                  style={{ fontSize: 16, color: "#5d6a7a", margin: "0 0 40px" }}
+                  style={{ fontSize: 16, color: "#5d6a7a", margin: "0 0 20px" }}
                 >
                   Le risposte ai dubbi più comuni, raggruppate per tema.
                 </p>
+                <nav className="a2-faq-anchors" aria-label="Categorie FAQ">
+                  {faqData.map((cat, ci) => (
+                    <a
+                      key={cat.title}
+                      href={`#faq-${slugs[ci]}`}
+                      className="a2-faq-anchor"
+                    >
+                      {cat.title}
+                    </a>
+                  ))}
+                </nav>
               </>
             )}
             <div
