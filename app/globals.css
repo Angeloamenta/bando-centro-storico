@@ -294,6 +294,25 @@ p {
   background-attachment: fixed; /* lo sfondo resta fermo mentre le 4 schermate scorrono */
 }
 
+/* FAQ classiche (/alternativa-2): stesso sfondo fixed della home */
+.faq-classic-bg {
+  background-color: #f6f4f3;
+  background-image: url("/bg/bg-orizz-7.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 960px) {
+  .faq-classic-bg {
+    /* stabile su mobile: ancorata alla viewport, non all'elemento */
+    background-attachment: scroll;
+    background-position: left top;
+    background-size: auto 100vh;
+  }
+}
+
 .a2-faq-screen {
   min-height: 100vh;
   display: flex;
@@ -455,6 +474,67 @@ p {
   .a2-faq-btn {
     font-size: 17px;
     padding: 18px 4px;
+  }
+}
+
+/* ===== Hero classico (/alternativa-2) allineato alla home ===== */
+.classic-hero-bg {
+  background: #0f2547 url("/bg/bg-orizz-1.jpg") center / cover no-repeat;
+}
+
+/* CTA nello stile delle reference: cerchietto-freccia + pill */
+.ref-cta {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ref-cta-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #d66853;
+  color: #d66853;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.ref-cta-pill {
+  background: #d66853;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.ref-cta:hover .ref-cta-pill {
+  background: #c25a46;
+}
+
+.ref-cta:hover .ref-cta-circle {
+  transform: translateX(2px);
+}
+
+.ref-cta-pill-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 11px 23px;
+}
+
+.ref-cta:hover .ref-cta-pill-ghost {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 960px) {
+  .classic-hero-bg {
+    background-position: 100% center;
   }
 }
 

@@ -1,48 +1,77 @@
 import AssessorePhoto from "./AssessorePhoto";
 
 const stats = [
-  { value: "800.000 €", label: "Dotazione complessiva" },
-  { value: "35.000 €", label: "Tetto massimo interni" },
-  { value: "30%", label: "Della spesa documentata" },
-  { value: "5 anni", label: "Obbligo di residenza" },
+  {
+    value: "800.000 €",
+    label: "Dotazione complessiva",
+    icon: "/icone/icona-dotazione.svg",
+  },
+  {
+    value: "35.000 €",
+    label: "Tetto massimo interni",
+    icon: "/icone/icona-tetto.svg",
+  },
+  {
+    value: "30%",
+    label: "Della spesa documentata",
+    icon: "/icone/icona-spesa.svg",
+  },
+  {
+    value: "5 anni",
+    label: "Obbligo di residenza",
+    icon: "/icone/icona-residenza.svg",
+  },
 ];
+
+const arrowSvg = (
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 14 14"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden
+    style={{ display: "block" }}
+  >
+    <path
+      d="M2 7h9.5M8 3.5 11.5 7 8 10.5"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      style={{
-        background: "linear-gradient(180deg,#0f2547 0%,#183059 100%)",
-        color: "#ffffff",
-      }}
-    >
+    <section id="hero" className="classic-hero-bg" style={{ color: "#ffffff" }}>
       <div className="hero-grid">
         <div>
+          {/* Evidenziatore copper come nelle grafiche della campagna */}
           <div
-            className="mono"
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 10,
-              fontSize: 11,
-              letterSpacing: "0.12em",
-              textTransform: "uppercase",
+              display: "inline-block",
+              fontSize: 17,
               fontWeight: 500,
               color: "#ffffff",
-              border: "1px solid rgba(255,255,255,0.35)",
-              padding: "7px 14px",
+              background: "#D66853",
+              padding: "5px 12px",
               borderRadius: 2,
               marginBottom: 30,
             }}
           >
-            <span style={{ color: "#D66853", fontSize: 14, lineHeight: 1 }}>
-              ✳
-            </span>
             L.R. 61/81 · Settori 1–6
           </div>
           <h1 className="hero-title">
-            <span style={{ color: "#D66853" }}>Bando Centro Storico</span> —
-            Contributi per il recupero dell&apos;edilizia abitativa
+            <span style={{ color: "#D66853", whiteSpace: "nowrap" }}>
+              Bando Centro Storico
+            </span>
+            <br />
+            Contributi per il recupero{" "}
+            <span style={{ whiteSpace: "nowrap" }}>
+              dell&apos;edilizia abitativa
+            </span>
           </h1>
           <p
             style={{
@@ -55,27 +84,16 @@ export default function Hero() {
           >
             Fino a 35.000 € per ristrutturare la tua casa nel cuore di Ragusa.
           </p>
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <a href="#requisiti" className="btn-copper">
-              Verifica se rientri{" "}
-              <span
-                style={{
-                  display: "inline-flex",
-                  width: 22,
-                  height: 22,
-                  borderRadius: "50%",
-                  background: "#ffffff",
-                  color: "#D66853",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 14,
-                }}
-              >
-                →
-              </span>
+          <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+            <a href="#requisiti" className="ref-cta">
+              <span className="ref-cta-circle">{arrowSvg}</span>
+              <span className="ref-cta-pill">Verifica se rientri</span>
             </a>
-            <a href="#faq" className="btn-ghost">
-              Leggi le FAQ
+            <a href="#faq" className="ref-cta">
+              <span className="ref-cta-circle">{arrowSvg}</span>
+              <span className="ref-cta-pill ref-cta-pill-ghost">
+                Leggi le FAQ
+              </span>
             </a>
           </div>
         </div>
@@ -93,7 +111,7 @@ export default function Hero() {
             gap: 14,
           }}
         >
-          <AssessorePhoto />
+          <AssessorePhoto size={220} shape="square" />
           <div>
             <div
               style={{
@@ -134,28 +152,12 @@ export default function Hero() {
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.14)" }}>
         <div className="stats-grid">
           {stats.map((s) => (
-            <div key={s.label}>
-              <div
-                style={{
-                  fontSize: 34,
-                  fontWeight: 200,
-                  letterSpacing: "-0.03em",
-                  color: "#ffffff",
-                }}
-              >
-                {s.value}
-              </div>
-              <div
-                className="mono"
-                style={{
-                  fontSize: 11,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "#8fa4c0",
-                  marginTop: 6,
-                }}
-              >
-                {s.label}
+            <div key={s.label} className="a2-stat">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.icon} alt="" aria-hidden className="a2-stat-icon" />
+              <div>
+                <div className="a2-stat-value">{s.value}</div>
+                <div className="mono a2-stat-label">{s.label}</div>
               </div>
             </div>
           ))}

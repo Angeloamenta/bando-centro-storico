@@ -34,7 +34,7 @@ export default function HomeAlternativa2() {
         <ComeFareDomanda />
         <Tempistiche />
         <Faq />
-        <AssistenteEmbed />
+        <AssistenteEmbed esteso bgImage="/bg/bg-orizz-12.jpg" scuro />
         <Documenti />
         <Contatti />
       </main>

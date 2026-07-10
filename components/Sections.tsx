@@ -6,14 +6,31 @@ const arrowPill = (
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
-      border: "1px solid #D66853",
+      width: 26,
+      height: 26,
+      borderRadius: "50%",
+      border: "2px solid #D66853",
       color: "#D66853",
-      borderRadius: 999,
-      padding: "3px 14px",
-      fontSize: 14,
+      flexShrink: 0,
     }}
   >
-    →
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 14 14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+      style={{ display: "block" }}
+    >
+      <path
+        d="M2 7h9.5M8 3.5 11.5 7 8 10.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   </span>
 );
 
@@ -64,7 +81,13 @@ export function CosE() {
 
 export function Requisiti() {
   return (
-    <section id="requisiti" style={{ background: "transparent" }}>
+    <section
+      id="requisiti"
+      style={{
+        background:
+          "#F6F4F3 url('/bg/bg-orizz-9.jpg') right center / cover no-repeat",
+      }}
+    >
       <div className="wrap">
         <h2 className="h2" style={{ margin: "0 0 14px" }}>
           A chi si rivolge
@@ -285,7 +308,11 @@ export function Tempistiche() {
   return (
     <section
       id="tempistiche"
-      style={{ background: "#0f2547", color: "#ffffff" }}
+      style={{
+        background:
+          "linear-gradient(rgba(15,37,71,0.72), rgba(15,37,71,0.72)), #0f2547 url('/bg/bg-orizz-12.jpg') center / cover no-repeat",
+        color: "#ffffff",
+      }}
     >
       <div className="wrap">
         <h2 className="h2" style={{ margin: "0 0 36px" }}>
@@ -327,7 +354,8 @@ export function Documenti() {
     <section
       id="documenti"
       style={{
-        background: "#ffffff",
+        background:
+          "#F6F4F3 url('/bg/bg-orizz-4.jpg') right center / cover no-repeat",
         borderTop: "1px solid rgba(39,45,45,0.08)",
       }}
     >
@@ -422,7 +450,8 @@ export function Contatti() {
     <section
       id="contatti"
       style={{
-        background: "transparent",
+        background:
+          "#F6F4F3 url('/bg/bg-orizz-8.jpg') right center / cover no-repeat",
         borderTop: "1px solid rgba(39,45,45,0.08)",
       }}
     >
