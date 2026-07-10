@@ -11,7 +11,7 @@ import {
   Contatti,
 } from "@/components/Sections";
 import Faq from "@/components/Faq";
-import Assistente from "@/components/Assistente";
+import AssistenteEmbed from "@/components/AssistenteEmbed";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function HomeAlternativa2() {
         <ComeFareDomanda />
         <Tempistiche />
         <Faq />
-        <Assistente />
+        <AssistenteEmbed />
         <Documenti />
         <Contatti />
       </main>

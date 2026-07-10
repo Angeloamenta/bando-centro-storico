@@ -1,57 +1,58 @@
 # Bando Centro Storico — Comune di Ragusa
 
-Landing page per il Bando Centro Storico (contributi L.R. 61/81 per il recupero dell'edilizia abitativa), con assistente informativo AI (OpenAI/ChatGPT o Anthropic/Claude, a scelta).
+Landing page per il Bando Centro Storico (contributi L.R. 61/81 per il recupero dell'edilizia abitativa nel centro storico di Ragusa).
 
-Stack: **Next.js 14 (App Router)** + React 18 + TypeScript. Nessuna libreria UI: CSS semplice (`app/globals.css`) e stili inline, fedeli al design originale.
+Stack: **Next.js 14 (App Router)** + React 18 + TypeScript, **export statico** (`output: "export"`). Nessuna libreria UI: CSS semplice (`app/globals.css`) e stili inline. L'assistente del bando è un chatbot esterno incorporato via iframe (servizio separato su Railway) — questo sito non richiede API key né backend.
 
-## Avvio in locale
+## Sviluppo in locale
 
 ```bash
 npm install
-cp .env.example .env.local   # poi inserisci UNA API key (vedi sotto)
 npm run dev
 ```
 
 Apri http://localhost:3000.
 
-## Configurazione `.env.local`
+## Build e deploy su server statico
 
-Basta **una** chiave: il provider viene rilevato automaticamente.
-
-```
-# OpenAI / ChatGPT (default se presente) — https://platform.openai.com/api-keys
-OPENAI_API_KEY=sk-...
-
-# oppure Anthropic / Claude — https://console.anthropic.com/settings/keys
-ANTHROPIC_API_KEY=sk-ant-...
+```bash
+npm run build
 ```
 
-Opzionali: `AI_PROVIDER=openai|anthropic` (forza il provider se hai entrambe le chiavi), `AI_MODEL=` (override del modello; default `gpt-4o` per OpenAI, `claude-sonnet-4-5` per Anthropic).
+La build genera la cartella **`out/`**: caricala così com'è sul server (Apache, nginx, hosting statico qualsiasi). Non serve Node sul server. `trailingSlash` è attivo, quindi le rotte funzionano come cartelle (`/alternativa/index.html`).
 
-Le chiavi sono lette **solo lato server** (`app/api/chat/route.ts` → `lib/ai.ts`) e mai esposte al client. Senza chiave la pagina funziona comunque: il chatbot risponde con il messaggio di errore e rimanda alla PEC. L'endpoint ha un rate limit di 10 richieste/minuto per IP.
+In alternativa il progetto si deploya su Vercel/Netlify importando il repository (framework autorilevato).
 
-## Deploy su Vercel
+## Pagine
 
-1. Push del progetto su un repository Git (GitHub/GitLab/Bitbucket).
-2. Su [vercel.com](https://vercel.com) → **Add New Project** → importa il repository (framework rilevato automaticamente: Next.js).
-3. In **Settings → Environment Variables** aggiungi `OPENAI_API_KEY` (o `ANTHROPIC_API_KEY`).
-4. Deploy. Fatto.
+- `/` — home ufficiale: hero a schermata intera (foto assessore, nome, titolo del bando), FAQ a schermate per categoria, assistente esteso
+- `/alternativa` — prima variante del layout da schizzo (reference)
+- `/alternativa-2` — design "classico" completo con tutte le sezioni informative
 
 ## Struttura
 
 ```
 app/
-  layout.tsx        # font (Manrope + IBM Plex Mono via next/font), metadata
-  globals.css       # base, griglie, hover, breakpoint mobile
-  page.tsx          # composizione delle sezioni
-  api/chat/route.ts # endpoint del chatbot (validazione, rate limit)
-components/         # Navbar, Hero, Sections, Faq, Assistente, Footer, AssessorePhoto
-lib/ai.ts           # adapter provider AI (OpenAI o Anthropic, scelto via env)
-lib/bando-data.ts   # testi: requisiti, step, timeline, FAQ + system prompt
-public/             # comune-ragusa.png, map-pattern.svg (+ assessore.jpg, vedi sotto)
+  layout.tsx          # font (Manrope + IBM Plex Mono via next/font), metadata
+  globals.css         # base, griglie, hover, breakpoint, classi a2-* della home
+  page.tsx            # home (layout da schizzo)
+  alternativa/        # variante reference
+  alternativa-2/      # design classico completo
+components/           # Navbar, Footer, AssessorePhoto, AssistenteEmbed, Faq,
+                      # Hero, HeroAlt, Sections + alt2/ (HeroAlt2, FaqAlt2)
+lib/bando-data.ts     # testi: requisiti, step, timeline, FAQ
+public/               # logo, foto assessore, pattern, bg/ (sfondi), icone/, documenti/
 ```
+
+## Chatbot
+
+L'iframe in `components/AssistenteEmbed.tsx` punta al servizio esterno
+(`https://chatbando-production.up.railway.app/`). Per cambiarne l'URL basta
+modificare quel file. Il vecchio chatbot interno (API route Next + OpenAI/Anthropic,
+con knowledge base dal Regolamento comunale) è stato rimosso: è recuperabile
+dalla cronologia git (commit `7a787c2` e precedenti) se dovesse servire di nuovo.
 
 ## Da completare prima della pubblicazione
 
-- **Foto assessore**: aggiungi `public/assessore.jpg` (quadrata, ≥264×264 px). Se manca, viene mostrato un placeholder circolare.
-- **Link "da inserire"**: Regolamento comunale (PDF) e Modulistica in `components/Sections.tsx` (`href="#"`, marcati `TODO`), nominativo RUP nella sezione Contatti.
+- **Link "da inserire"**: Modulistica del Comune in `components/Sections.tsx` (marcato `TODO`), nominativo RUP nella sezione Contatti.
+- **Avviso Pubblico**: card "In arrivo" da collegare alla pubblicazione.

@@ -1,20 +1,40 @@
+import { CSSProperties } from "react";
+
+type Props = {
+  /** Variante "estesa": la sezione occupa ~1 viewport */
+  esteso?: boolean;
+  /** Immagine di sfondo opzionale (es. "/bg/bg-orizz-12.jpg"), con overlay indigo */
+  bgImage?: string;
+  /** Sfondo scuro: testi di sezione in bianco */
+  scuro?: boolean;
+};
+
 /**
- * Variante di prova per /alternativa-2: al posto del chatbot interno
- * (componente Assistente, temporaneamente nascosto) incorpora via iframe
- * il chatbot esterno sviluppato separatamente e ospitato su Railway.
- * Stessa sezione: sfondo blu (bg-orizz-12) + overlay indigo, testi chiari.
+ * Sezione "Assistente del bando" con il chatbot esterno incorporato via iframe
+ * (servizio ospitato su Railway, sviluppato separatamente).
  */
-export default function AssistenteIframe2() {
+export default function AssistenteEmbed({
+  esteso = false,
+  bgImage,
+  scuro = false,
+}: Props) {
+  const shadow: CSSProperties = scuro
+    ? { textShadow: "0 1px 10px rgba(15,37,71,0.7)" }
+    : {};
+
   return (
     <section
       id="assistente"
       style={{
-        background:
-          "linear-gradient(rgba(15,37,71,0.5), rgba(15,37,71,0.5)), #F6F4F3 url('/bg/bg-orizz-12.jpg') center / cover no-repeat",
+        background: bgImage
+          ? `linear-gradient(rgba(15,37,71,0.5), rgba(15,37,71,0.5)), #F6F4F3 url('${bgImage}') center / cover no-repeat`
+          : "transparent",
         borderTop: "1px solid rgba(39,45,45,0.08)",
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
+        ...(esteso && {
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+        }),
       }}
     >
       <div className="wrap-narrow" style={{ width: "100%" }}>
@@ -22,8 +42,8 @@ export default function AssistenteIframe2() {
           className="h2"
           style={{
             margin: "0 0 14px",
-            color: "#ffffff",
-            textShadow: "0 1px 12px rgba(15,37,71,0.7)",
+            ...(scuro && { color: "#ffffff" }),
+            ...shadow,
           }}
         >
           Assistente del bando
@@ -31,9 +51,9 @@ export default function AssistenteIframe2() {
         <p
           style={{
             fontSize: 16,
-            color: "#ffffff",
+            color: scuro ? "#ffffff" : "#5d6a7a",
             margin: "0 0 24px",
-            textShadow: "0 1px 10px rgba(15,37,71,0.7)",
+            ...shadow,
           }}
         >
           Un assistente informativo neutro: risponde su ammissibilità, importi,
@@ -48,9 +68,9 @@ export default function AssistenteIframe2() {
           style={{
             fontSize: 12.5,
             lineHeight: 1.55,
-            color: "rgba(255,255,255,0.88)",
+            color: scuro ? "rgba(255,255,255,0.88)" : "#8a8577",
             margin: "14px 0 0",
-            textShadow: "0 1px 10px rgba(15,37,71,0.7)",
+            ...shadow,
           }}
         >
           Le informazioni fornite hanno valore orientativo. Fanno fede

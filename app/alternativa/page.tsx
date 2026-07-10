@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import HeroAlt from "@/components/HeroAlt";
 import Faq from "@/components/Faq";
-import Assistente from "@/components/Assistente";
+import AssistenteEmbed from "@/components/AssistenteEmbed";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function HomeAlternativa() {
       <main>
         <HeroAlt />
         <Faq schermate />
-        <Assistente esteso />
+        <AssistenteEmbed esteso />
       </main>
       <Footer alt />
     </>
