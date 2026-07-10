@@ -38,7 +38,7 @@ export default function Navbar({ alt = false }: Props) {
             height={42}
             style={{ height: 42, width: "auto", display: "block" }}
           />
-          <div>
+          <div className="nav-ente">
             <div
               style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.01em" }}
             >
@@ -109,7 +109,12 @@ export default function Navbar({ alt = false }: Props) {
                 />
               </svg>
             </span>
-            <span className="nav-cta-pill">Chiedi all&apos;assistente</span>
+            <span className="nav-cta-pill">
+              <span className="nav-cta-text-full">
+                Chiedi all&apos;assistente
+              </span>
+              <span className="nav-cta-text-short">Assistente AI</span>
+            </span>
           </a>
         </nav>
       </div>

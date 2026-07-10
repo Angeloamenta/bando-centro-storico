@@ -369,12 +369,14 @@ p {
   .a2-faq-screen {
     min-height: 0;
     padding: 8px 0;
-    background: #f6f4f3 url("/bg/bg-orizz-7.jpg") left center / cover
+    /* dimensione ancorata alla viewport (non all'altezza dell'elemento):
+       aprendo/chiudendo l'accordion lo sfondo non si rizooma né si sposta */
+    background: #f6f4f3 url("/bg/bg-orizz-7.jpg") left top / auto 100vh
       no-repeat;
   }
 
   .a2-faq-screen:nth-child(even) {
-    background-position: right center;
+    background-position: right top;
   }
 
   /* Strip dati: misure compatte da mobile */
@@ -475,6 +477,25 @@ p {
 
 .nav-cta-ref:hover .nav-cta-circle {
   transform: translateX(2px);
+}
+
+.nav-cta-text-short {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  /* Mobile: solo logo + CTA breve */
+  .nav-ente {
+    display: none;
+  }
+
+  .nav-cta-text-full {
+    display: none;
+  }
+
+  .nav-cta-text-short {
+    display: inline;
+  }
 }
 
 /* ===== Buttons ===== */
