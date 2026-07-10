@@ -3,20 +3,37 @@
 import { useState } from "react";
 import { faqData } from "@/lib/bando-data";
 
-const arrowPill = (
+const arrowCircle = (
   <span
     style={{
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
-      border: "1px solid #D66853",
+      width: 26,
+      height: 26,
+      borderRadius: "50%",
+      border: "2px solid #D66853",
       color: "#D66853",
-      borderRadius: 999,
-      padding: "3px 14px",
-      fontSize: 14,
+      flexShrink: 0,
     }}
   >
-    →
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 14 14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+      style={{ display: "block" }}
+    >
+      <path
+        d="M2 7h9.5M8 3.5 11.5 7 8 10.5"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   </span>
 );
 
@@ -178,7 +195,7 @@ export default function FaqAlt2() {
                     textDecoration: "none",
                   }}
                 >
-                  Chiedi all&apos;assistente del bando {arrowPill}
+                  Chiedi all&apos;assistente del bando {arrowCircle}
                 </a>
               </p>
             )}
