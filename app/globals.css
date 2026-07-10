@@ -1,0 +1,664 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f6f4f3 url("/map-pattern.svg") repeat;
+  background-size: 1400px 1400px;
+  color: #272d2d;
+  font-family: var(--font-manrope), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: #276fbf;
+}
+
+a:hover {
+  color: #183059;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+div {
+  text-wrap: pretty;
+}
+
+p {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.mono {
+  font-family: var(--font-plex-mono), monospace;
+}
+
+/* ===== Layout wrappers ===== */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 88px 24px;
+}
+
+.wrap-narrow {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 88px 24px;
+}
+
+/* ===== Grids ===== */
+.hero-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 104px 24px 96px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.stats-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.cose-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 56px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+/* ===== Hero alternativo (schizzo: 1 viewport, foto grande, titolo full-width) ===== */
+.hero-alt-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+  min-height: calc(100vh - 63px - 120px); /* navbar + strip dati */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 56px;
+  position: relative;
+}
+
+.hero-alt-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-alt-photo {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  padding: 10px;
+}
+
+.hero-alt-name {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 84px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hero-alt-surname {
+  display: block;
+}
+
+.hero-alt-title {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 56px;
+  line-height: 1.08;
+  margin: 0 0 20px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+@media (max-width: 960px) {
+  .hero-alt-inner {
+    min-height: 0;
+    gap: 40px;
+    padding: 56px 24px 56px;
+  }
+
+  .hero-alt-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-alt-photo {
+    justify-self: start;
+  }
+
+  .hero-alt-name {
+    font-size: 48px;
+  }
+
+  .hero-alt-title {
+    font-size: 38px;
+  }
+}
+
+/* ===== Alternativa 2 (copia di lavoro, classi indipendenti) ===== */
+/* L'hero occupa ESATTAMENTE lo spazio sotto la navbar (64px fissi):
+   niente sbordi, la strip dati chiude il fold */
+.a2-hero-section {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 64px);
+}
+
+@supports (height: 100svh) {
+  .a2-hero-section {
+    height: calc(100svh - 64px);
+  }
+}
+
+.a2-hero-inner {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 80px) 24px 40px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 4.5vh, 56px);
+  position: relative;
+}
+
+.a2-hero-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: center;
+}
+
+.a2-hero-photo {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  padding: 10px;
+}
+
+/* La foto scala con l'altezza dello schermo per tenere l'hero dentro 100vh */
+.a2-hero-photo img {
+  width: min(340px, 32vh) !important;
+  height: min(340px, 32vh) !important;
+}
+
+
+.a2-hero-name {
+  font-family: var(--font-manrope), sans-serif;
+  /* peso leggero (come i numeri della strip e delle card importi):
+     si distingue nettamente dal titolo del bando in bold */
+  font-size: clamp(48px, 6.8vh, 70px);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  white-space: nowrap;
+}
+
+.a2-hero-title {
+  font-family: var(--font-manrope), sans-serif;
+  /* elemento dominante dell'hero (punto 3 dello schizzo, a tutta larghezza),
+     vincolato a larghezza E altezza viewport per restare dentro 100vh */
+  /* su 3 righe: il cap in vh tiene il blocco dentro il fold */
+  font-size: clamp(44px, min(6.5vw, 6.8vh), 84px);
+  line-height: 1.05;
+  margin: 0 0 20px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.a2-faq-section {
+  background-color: #f6f4f3;
+  background-image: url("/bg/bg-orizz-7.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* lo sfondo resta fermo mentre le 4 schermate scorrono */
+}
+
+.a2-faq-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(39, 45, 45, 0.08);
+}
+
+.a2-faq-screen:last-child {
+  border-bottom: none;
+}
+
+.a2-faq-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: #272d2d;
+  transition: color 0.15s;
+}
+
+.a2-faq-btn:hover {
+  color: #276fbf;
+}
+
+@media (max-width: 960px) {
+  .a2-hero-section {
+    height: auto;
+  }
+
+  .a2-hero-inner {
+    min-height: 0;
+    gap: 40px;
+    padding: 56px 24px 56px;
+  }
+
+  .a2-hero-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .a2-hero-photo {
+    justify-self: start;
+  }
+
+  .a2-hero-name {
+    font-size: 38px;
+    white-space: normal;
+  }
+
+  .a2-hero-title {
+    font-size: 38px;
+  }
+
+  .a2-faq-section {
+    /* iOS non supporta bene fixed: fallback a scroll su mobile */
+    background-attachment: scroll;
+  }
+
+  .a2-faq-screen {
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  .a2-faq-btn {
+    font-size: 17px;
+    padding: 18px 4px;
+  }
+}
+
+/* ===== Typography ===== */
+.hero-title {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  margin: 0 0 24px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.h2 {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 46px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+/* ===== Nav ===== */
+.nav-link {
+  text-decoration: none;
+  color: #272d2d;
+  padding: 8px 2px;
+  transition: color 0.15s;
+}
+
+.nav-link:hover {
+  color: #276fbf;
+}
+
+/* CTA navbar in stile campagna social: cerchietto-freccia + pill azzurra */
+.nav-cta-ref {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-cta-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d66853;
+  color: #d66853;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.nav-cta-circle svg {
+  display: block;
+}
+
+.nav-cta-pill {
+  background: #276fbf;
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.nav-cta-ref:hover .nav-cta-pill {
+  background: #183059;
+}
+
+.nav-cta-ref:hover .nav-cta-circle {
+  transform: translateX(2px);
+}
+
+/* ===== Buttons ===== */
+.btn-copper {
+  text-decoration: none;
+  background: #d66853;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-copper:hover {
+  background: #c25a46;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-weight: 500;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(39, 45, 45, 0.16);
+  border-radius: 2px;
+  padding: 26px;
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: #d66853;
+}
+
+/* Su sfondo copper l'hover copper sarebbe invisibile: usa l'indigo */
+#domanda .card:hover {
+  border-color: #183059;
+}
+
+.doc-card {
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid rgba(39, 45, 45, 0.16);
+  border-radius: 2px;
+  padding: 24px;
+  display: block;
+  transition: border-color 0.2s;
+}
+
+.doc-card:hover {
+  border-color: #d66853;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #d66853;
+  padding: 4px 10px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+/* ===== Timeline ===== */
+.timeline-item {
+  padding: 0 18px 0 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.2s;
+}
+
+.timeline-item:hover {
+  border-color: #d66853;
+}
+
+/* ===== FAQ ===== */
+.faq-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #272d2d;
+  transition: color 0.15s;
+}
+
+.faq-btn:hover {
+  color: #276fbf;
+}
+
+/* FAQ a schermate (home alternativa): una categoria per viewport */
+.faq-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(39, 45, 45, 0.08);
+}
+
+.faq-screen:last-child {
+  border-bottom: none;
+}
+
+.faq-btn-xl {
+  font-size: 21px;
+  padding: 26px 4px;
+}
+
+@media (max-width: 960px) {
+  .faq-screen {
+    min-height: 0;
+    padding: 8px 0;
+  }
+
+  .faq-btn-xl {
+    font-size: 17px;
+    padding: 18px 4px;
+  }
+}
+
+/* ===== Chat ===== */
+.chat-input {
+  flex: 1;
+  border: 1px solid #d3d7e0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-family: var(--font-manrope), sans-serif;
+  outline: none;
+  background: #ffffff;
+}
+
+.chat-input:focus {
+  border-color: #276fbf;
+  box-shadow: 0 0 0 3px rgba(39, 111, 191, 0.15);
+}
+
+.chat-send {
+  background: #183059;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-manrope), sans-serif;
+  transition: background 0.2s;
+}
+
+.chat-send:hover {
+  background: #276fbf;
+}
+
+/* ===== Footer ===== */
+.footer-link {
+  text-decoration: none;
+  color: #c2d1e4;
+  transition: color 0.15s;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+}
+
+/* ===== Responsive (mobile) — il design desktop resta invariato ===== */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 72px 24px 64px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .h2 {
+    font-size: 34px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cose-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .wrap,
+  .wrap-narrow {
+    padding: 64px 24px;
+  }
+
+  .nav-links-desktop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-title {
+    font-size: 36px;
+  }
+}

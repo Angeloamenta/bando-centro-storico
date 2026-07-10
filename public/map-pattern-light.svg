@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+  <defs>
+    <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#ffffff" stroke-width="2" stroke-opacity="0.22"></line>
+    </pattern>
+    <clipPath id="blocks">
+      
+      <polygon points="30,40 380,20 410,110 60,140"></polygon>
+      <polygon points="430,25 560,35 555,120 420,115"></polygon>
+      <polygon points="585,40 900,15 930,130 610,145"></polygon>
+      <polygon points="955,25 1160,45 1140,120 970,110"></polygon>
+      <polygon points="1185,50 1370,30 1360,150 1195,160"></polygon>
+
+      
+      <polygon points="70,170 190,165 200,240 80,250"></polygon>
+      <polygon points="215,175 315,170 325,245 225,255"></polygon>
+      <polygon points="340,180 460,175 475,260 355,268"></polygon>
+
+      
+      <polygon points="500,170 780,180 640,340"></polygon>
+
+      
+      <polygon points="810,175 1050,190 1080,290 830,300"></polygon>
+      <polygon points="1105,200 1370,215 1360,320 1120,315"></polygon>
+
+      
+      <polygon points="90,290 230,285 300,470 110,490"></polygon>
+      <polygon points="255,295 420,300 480,485 320,495"></polygon>
+      <polygon points="510,360 680,370 700,540 540,555"></polygon>
+      <polygon points="720,355 850,365 870,500 740,515"></polygon>
+      <polygon points="895,340 1080,350 1100,510 920,525"></polygon>
+      <polygon points="1130,345 1370,360 1355,530 1150,540"></polygon>
+
+      
+      <polygon points="130,520 285,510 330,610 155,635"></polygon>
+      <polygon points="360,530 495,540 540,650 385,665"></polygon>
+      <polygon points="580,585 720,600 750,720 600,730"></polygon>
+      <polygon points="770,540 900,550 930,690 800,700"></polygon>
+      <polygon points="950,555 1090,570 1120,700 970,715"></polygon>
+      <polygon points="1145,570 1370,585 1355,720 1170,730"></polygon>
+
+      
+      <polygon points="60,690 340,700 355,780 75,790"></polygon>
+      <polygon points="380,700 560,715 570,795 390,800"></polygon>
+      <polygon points="780,730 970,745 985,830 800,835"></polygon>
+
+      
+      <polygon points="105,820 210,815 220,895 115,905"></polygon>
+      <polygon points="240,825 335,830 345,910 250,915"></polygon>
+      <polygon points="365,830 460,835 470,915 375,920"></polygon>
+      <polygon points="490,835 590,840 600,920 500,925"></polygon>
+
+      
+      <polygon points="640,830 830,845 810,955 660,960"></polygon>
+      <polygon points="860,870 1050,880 1030,995 880,1000"></polygon>
+      <polygon points="1080,860 1300,875 1280,990 1100,995"></polygon>
+      <polygon points="1320,900 1380,910 1370,1005 1330,1010"></polygon>
+
+      
+      <polygon points="80,950 300,960 320,1090 100,1100"></polygon>
+      <polygon points="340,970 520,980 540,1100 360,1110"></polygon>
+      <polygon points="580,990 720,1000 740,1110 600,1120"></polygon>
+      <polygon points="760,1030 890,1040 900,1170 780,1180"></polygon>
+      <polygon points="920,1040 1120,1050 1140,1180 940,1190"></polygon>
+      <polygon points="1160,1050 1370,1060 1355,1195 1180,1200"></polygon>
+
+      
+      <polygon points="60,1140 230,1150 60,1290"></polygon>
+      <polygon points="260,1160 470,1170 490,1300 280,1310"></polygon>
+      <polygon points="510,1170 700,1180 720,1310 530,1320"></polygon>
+      <polygon points="740,1210 900,1220 920,1330 760,1340"></polygon>
+      <polygon points="940,1230 1150,1240 1130,1350 960,1355"></polygon>
+      <polygon points="1170,1240 1370,1250 1355,1360 1190,1370"></polygon>
+    </clipPath>
+  </defs>
+  <rect width="1400" height="1400" fill="url(#h)" clip-path="url(#blocks)"></rect>
+</svg>

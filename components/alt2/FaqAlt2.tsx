@@ -1,0 +1,150 @@
+"use client";
+
+import { useState } from "react";
+import { faqData } from "@/lib/bando-data";
+
+const arrowPill = (
+  <span
+    style={{
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      border: "1px solid #D66853",
+      color: "#D66853",
+      borderRadius: 999,
+      padding: "3px 14px",
+      fontSize: 14,
+    }}
+  >
+    →
+  </span>
+);
+
+/**
+ * Clone della variante "schermate" delle FAQ per la pagina di lavoro
+ * /alternativa-2. Classi CSS proprie (a2-*) per non impattare /alternativa.
+ * Una schermata (~100vh) per categoria; un solo elemento aperto alla volta.
+ * Sfondo unico fixed per tutta la sezione (bg-orizz-7).
+ */
+export default function FaqAlt2() {
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  return (
+    <section id="faq" className="a2-faq-section">
+      {faqData.map((g, gi) => (
+        <div key={g.title} className="a2-faq-screen">
+          <div className="wrap-narrow" style={{ width: "100%" }}>
+            {gi === 0 && (
+              <>
+                <h2 className="h2" style={{ margin: "0 0 14px" }}>
+                  Domande frequenti
+                </h2>
+                <p
+                  style={{ fontSize: 16, color: "#5d6a7a", margin: "0 0 40px" }}
+                >
+                  Le risposte ai dubbi più comuni, raggruppate per tema.
+                </p>
+              </>
+            )}
+            <div
+              className="mono"
+              style={{
+                fontSize: 12,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#D66853",
+                fontWeight: 500,
+                marginBottom: 10,
+              }}
+            >
+              0{gi + 1} / 0{faqData.length}
+            </div>
+            <h3
+              style={{
+                fontFamily: "var(--font-manrope), sans-serif",
+                fontSize: 38,
+                fontWeight: 400,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.05,
+                margin: "0 0 28px",
+                display: "inline-block",
+                background: "#276FBF",
+                color: "#ffffff",
+                padding: "8px 18px",
+                borderRadius: 2,
+              }}
+            >
+              {g.title}
+            </h3>
+            {g.items.map((f, fi) => {
+              const id = `${gi}-${fi}`;
+              const open = openId === id;
+              return (
+                <div
+                  key={id}
+                  style={{
+                    borderBottom: "1px solid #e6e8ee",
+                    overflow: "hidden",
+                  }}
+                >
+                  <button
+                    className="a2-faq-btn"
+                    onClick={() => setOpenId(open ? null : id)}
+                    aria-expanded={open}
+                  >
+                    <span>{f.q}</span>
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        width: 30,
+                        height: 30,
+                        borderRadius: "50%",
+                        border: "1px solid #D66853",
+                        color: "#D66853",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 15,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {open ? "−" : "+"}
+                    </span>
+                  </button>
+                  {open && (
+                    <div
+                      style={{
+                        padding: "0 44px 22px 4px",
+                        fontSize: 17,
+                        lineHeight: 1.65,
+                        color: "#33445c",
+                      }}
+                    >
+                      {f.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            {gi === faqData.length - 1 && (
+              <p style={{ fontSize: 14, color: "#5d6a7a", margin: "24px 0 0" }}>
+                Non hai trovato risposta?{" "}
+                <a
+                  href="#assistente"
+                  style={{
+                    fontWeight: 600,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 10,
+                    textDecoration: "none",
+                  }}
+                >
+                  Chiedi all&apos;assistente del bando {arrowPill}
+                </a>
+              </p>
+            )}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
