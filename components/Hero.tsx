@@ -99,54 +99,43 @@ export default function Hero() {
         </div>
         <div
           style={{
-            background: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.14)",
-            backdropFilter: "blur(6px)",
-            borderRadius: 2,
-            padding: 32,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
-            gap: 14,
+            gap: 18,
           }}
         >
-          <AssessorePhoto size={220} shape="square" />
-          <div>
-            <div
-              style={{
-                fontFamily: "var(--font-manrope), sans-serif",
-                fontSize: 22,
-                fontWeight: 500,
-              }}
-            >
-              Giovanni Gurrieri
-            </div>
-            <div
-              style={{
-                fontSize: 13,
-                color: "#c2d1e4",
-                letterSpacing: "0.05em",
-                textTransform: "uppercase",
-                marginTop: 4,
-              }}
-            >
-              Assessore al Centro Storico
-            </div>
+          {/* Foto in cornice come nella home */}
+          <div className="a2-hero-photo">
+            <AssessorePhoto size={300} shape="square" />
           </div>
-          <p
+          <div
             style={{
-              fontSize: 13,
-              lineHeight: 1.55,
-              color: "#c2d1e4",
-              margin: 0,
-              borderTop: "1px solid rgba(255,255,255,0.18)",
-              paddingTop: 14,
+              fontFamily: "var(--font-manrope), sans-serif",
+              fontSize: 38,
+              fontWeight: 200,
+              letterSpacing: "-0.03em",
+              lineHeight: 1,
+              whiteSpace: "nowrap",
             }}
           >
-            Un impegno concreto del Comune di Ragusa per riportare vita e
-            residenti nel centro storico.
-          </p>
+            Giovanni Gurrieri
+          </div>
+          <div
+            style={{
+              display: "inline-block",
+              fontSize: 13,
+              color: "#ffffff",
+              background: "#276FBF",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              padding: "7px 16px",
+              borderRadius: 999,
+            }}
+          >
+            Assessore al Centro Storico
+          </div>
         </div>
       </div>
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.14)" }}>
