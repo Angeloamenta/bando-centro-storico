@@ -189,6 +189,7 @@ p {
   display: flex;
   flex-direction: column;
   height: calc(100vh - 64px);
+  background: #0f2547 url("/bg/bg-orizz-1.jpg") center / cover no-repeat;
 }
 
 @supports (height: 100svh) {
@@ -300,6 +301,9 @@ p {
 @media (max-width: 960px) {
   .a2-hero-section {
     height: auto;
+    /* l'immagine ha la grafica sul lato destro: su schermo verticale
+       inquadriamo quel lato invece del centro vuoto */
+    background-position: 100% center;
   }
 
   .a2-hero-inner {
@@ -327,13 +331,21 @@ p {
   }
 
   .a2-faq-section {
-    /* iOS non supporta bene fixed: fallback a scroll su mobile */
-    background-attachment: scroll;
+    /* Su mobile il fixed non funziona (iOS) e l'immagine unica stirata
+       sull'intera sezione sparirebbe: sfondo per singola schermata,
+       inquadrando i lati dove sta la grafica, alternati */
+    background-image: none;
   }
 
   .a2-faq-screen {
     min-height: 0;
     padding: 8px 0;
+    background: #f6f4f3 url("/bg/bg-orizz-7.jpg") left center / cover
+      no-repeat;
+  }
+
+  .a2-faq-screen:nth-child(even) {
+    background-position: right center;
   }
 
   .a2-faq-btn {

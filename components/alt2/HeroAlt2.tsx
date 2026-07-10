@@ -33,7 +33,6 @@ export default function HeroAlt2() {
       id="hero"
       className="a2-hero-section"
       style={{
-        background: "#0f2547 url('/bg/bg-orizz-1.jpg') center / cover no-repeat",
         color: "#ffffff",
         position: "relative",
         overflow: "hidden",
