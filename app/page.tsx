@@ -1,35 +1,23 @@
 import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import {
-  CosE,
-  Requisiti,
-  Importi,
-  ComeFareDomanda,
-  Tempistiche,
-  Documenti,
-  Contatti,
-} from "@/components/Sections";
-import Faq from "@/components/Faq";
-import Assistente from "@/components/Assistente";
+import HeroAlt2 from "@/components/alt2/HeroAlt2";
+import FaqAlt2 from "@/components/alt2/FaqAlt2";
+import AssistenteIframe2 from "@/components/alt2/AssistenteIframe2";
 import Footer from "@/components/Footer";
 
+/**
+ * Home ufficiale — layout secondo lo schizzo approvato:
+ * hero 100vh (foto, nome, titolo del bando) → FAQ a schermate → chatbot esteso.
+ */
 export default function Home() {
   return (
     <>
-      <Navbar />
+      <Navbar alt />
       <main>
-        <Hero />
-        <CosE />
-        <Requisiti />
-        <Importi />
-        <ComeFareDomanda />
-        <Tempistiche />
-        <Faq />
-        <Assistente />
-        <Documenti />
-        <Contatti />
+        <HeroAlt2 />
+        <FaqAlt2 />
+        <AssistenteIframe2 />
       </main>
-      <Footer />
+      <Footer alt />
     </>
   );
 }

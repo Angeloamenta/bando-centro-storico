@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import HeroAlt2 from "@/components/alt2/HeroAlt2";
-import FaqAlt2 from "@/components/alt2/FaqAlt2";
-import AssistenteIframe2 from "@/components/alt2/AssistenteIframe2";
+import Hero from "@/components/Hero";
+import {
+  CosE,
+  Requisiti,
+  Importi,
+  ComeFareDomanda,
+  Tempistiche,
+  Documenti,
+  Contatti,
+} from "@/components/Sections";
+import Faq from "@/components/Faq";
+import Assistente from "@/components/Assistente";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -10,20 +19,26 @@ export const metadata: Metadata = {
 };
 
 /**
- * Copia di lavoro di /alternativa: qui si sperimenta,
- * /alternativa resta congelata come riferimento.
+ * Ex home "classica" (design completo con tutte le sezioni informative),
+ * parcheggiata qui dopo lo scambio con la home ufficiale.
  */
 export default function HomeAlternativa2() {
   return (
     <>
-      <Navbar alt />
+      <Navbar />
       <main>
-        <HeroAlt2 />
-        <FaqAlt2 />
-        {/* Chatbot interno nascosto per test: <Assistente esteso bgImage="/bg/bg-orizz-12.jpg" scuro /> */}
-        <AssistenteIframe2 />
+        <Hero />
+        <CosE />
+        <Requisiti />
+        <Importi />
+        <ComeFareDomanda />
+        <Tempistiche />
+        <Faq />
+        <Assistente />
+        <Documenti />
+        <Contatti />
       </main>
-      <Footer alt />
+      <Footer />
     </>
   );
 }
