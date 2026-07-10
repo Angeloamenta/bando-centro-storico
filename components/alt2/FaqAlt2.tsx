@@ -62,23 +62,25 @@ export default function FaqAlt2() {
                       href={`#faq-${slugs[ci]}`}
                       className="a2-faq-anchor"
                     >
-                      {cat.title}
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden
-                      >
-                        <path
-                          d="M7 2v9.5M3.5 8 7 11.5 10.5 8"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <span className="a2-faq-anchor-circle">
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          aria-hidden
+                        >
+                          <path
+                            d="M7 2v9.5M3.5 8 7 11.5 10.5 8"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <span className="a2-faq-anchor-pill">{cat.title}</span>
                     </a>
                   ))}
                 </nav>
