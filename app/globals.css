@@ -256,6 +256,35 @@ p {
   letter-spacing: -0.035em;
 }
 
+/* Strip dati sotto l'hero */
+.a2-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.a2-stat-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.a2-stat-value {
+  font-size: 34px;
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.a2-stat-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8fa4c0;
+  margin-top: 6px;
+}
+
 .a2-faq-section {
   background-color: #f6f4f3;
   background-image: url("/bg/bg-orizz-7.jpg");
@@ -346,6 +375,26 @@ p {
 
   .a2-faq-screen:nth-child(even) {
     background-position: right center;
+  }
+
+  /* Strip dati: misure compatte da mobile */
+  .a2-stat {
+    gap: 10px;
+  }
+
+  .a2-stat-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .a2-stat-value {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .a2-stat-label {
+    font-size: 9.5px;
+    margin-top: 3px;
   }
 
   .a2-faq-btn {

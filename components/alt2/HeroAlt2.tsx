@@ -125,45 +125,12 @@ export default function HeroAlt2() {
       >
         <div className="stats-grid">
           {stats.map((s) => (
-            <div
-              key={s.label}
-              style={{ display: "flex", alignItems: "center", gap: 16 }}
-            >
+            <div key={s.label} className="a2-stat">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={s.icon}
-                alt=""
-                aria-hidden
-                style={{
-                  width: 46,
-                  height: 46,
-                  flexShrink: 0,
-                  display: "block",
-                }}
-              />
+              <img src={s.icon} alt="" aria-hidden className="a2-stat-icon" />
               <div>
-                <div
-                  style={{
-                    fontSize: 34,
-                    fontWeight: 200,
-                    letterSpacing: "-0.03em",
-                    color: "#ffffff",
-                  }}
-                >
-                  {s.value}
-                </div>
-                <div
-                  className="mono"
-                  style={{
-                    fontSize: 11,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    color: "#8fa4c0",
-                    marginTop: 6,
-                  }}
-                >
-                  {s.label}
-                </div>
+                <div className="a2-stat-value">{s.value}</div>
+                <div className="mono a2-stat-label">{s.label}</div>
               </div>
             </div>
           ))}
