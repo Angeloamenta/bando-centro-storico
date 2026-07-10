@@ -423,12 +423,11 @@ p {
   }
 
   .a2-hero-name {
-    font-size: 38px;
-    white-space: normal;
+    font-size: min(38px, 9vw);
   }
 
   .a2-hero-title {
-    font-size: 38px;
+    font-size: min(38px, 7.6vw);
   }
 
   .a2-faq-section {
@@ -827,7 +826,14 @@ p {
   }
 
   .hero-title {
-    font-size: 42px;
+    /* limitato anche in vw: i segmenti nowrap non sbordano sugli schermi stretti */
+    font-size: min(42px, 7.6vw);
+  }
+
+  /* Documenti: il contain su schermo stretto ridurrebbe lo sfondo a una striscia */
+  #documenti {
+    background-size: cover !important;
+    background-position: right center !important;
   }
 
   .h2 {
