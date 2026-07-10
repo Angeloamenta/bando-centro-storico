@@ -522,14 +522,12 @@ p {
 }
 
 .ref-cta-pill-ghost {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #276fbf;
   color: #ffffff;
-  padding: 11px 23px;
 }
 
 .ref-cta:hover .ref-cta-pill-ghost {
-  background: rgba(255, 255, 255, 0.1);
+  background: #183059;
 }
 
 @media (max-width: 960px) {

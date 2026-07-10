@@ -243,8 +243,8 @@ export function ComeFareDomanda() {
     <section
       id="domanda"
       style={{
-        background: "#D66853 url('/map-pattern-light.svg') repeat",
-        backgroundSize: "1400px 1400px",
+        background:
+          "linear-gradient(rgba(214,104,83,0.82), rgba(214,104,83,0.82)), #D66853 url('/bg/bg-orizz-11.jpg') center / cover no-repeat",
         color: "#ffffff",
       }}
     >
@@ -355,7 +355,7 @@ export function Documenti() {
       id="documenti"
       style={{
         background:
-          "#F6F4F3 url('/bg/bg-orizz-4.jpg') right center / cover no-repeat",
+          "#F6F4F3 url('/bg/bg-orizz-4.jpg') right center / contain no-repeat",
         borderTop: "1px solid rgba(39,45,45,0.08)",
       }}
     >

@@ -42,6 +42,34 @@ type Props = {
   schermate?: boolean;
 };
 
+// Slug delle categorie per le ancore (#faq-ammissibilita, ecc.)
+const slugs = [
+  "ammissibilita",
+  "importi-e-lavori",
+  "domanda-e-documenti",
+  "graduatoria-e-iter",
+];
+
+const anchorArrowDown = (
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 14 14"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden
+    style={{ display: "block" }}
+  >
+    <path
+      d="M7 2v9.5M3.5 8 7 11.5 10.5 8"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 export default function Faq({ schermate = false }: Props) {
   // Un solo elemento aperto alla volta
   const [openId, setOpenId] = useState<string | null>(null);
@@ -179,11 +207,27 @@ export default function Faq({ schermate = false }: Props) {
         <h2 className="h2" style={{ margin: "0 0 14px" }}>
           Domande frequenti
         </h2>
-        <p style={{ fontSize: 16, color: "#5d6a7a", margin: "0 0 32px" }}>
+        <p style={{ fontSize: 16, color: "#5d6a7a", margin: "0 0 20px" }}>
           Le risposte ai dubbi più comuni, raggruppate per tema.
         </p>
+        <nav className="a2-faq-anchors" aria-label="Categorie FAQ">
+          {faqData.map((cat, ci) => (
+            <a
+              key={cat.title}
+              href={`#faq-${slugs[ci]}`}
+              className="a2-faq-anchor"
+            >
+              <span className="a2-faq-anchor-circle">{anchorArrowDown}</span>
+              <span className="a2-faq-anchor-pill">{cat.title}</span>
+            </a>
+          ))}
+        </nav>
         {faqData.map((g, gi) => (
-          <div key={g.title} style={{ marginBottom: 40 }}>
+          <div
+            key={g.title}
+            id={`faq-${slugs[gi]}`}
+            style={{ marginBottom: 40, scrollMarginTop: 80 }}
+          >
             <div className="badge" style={{ marginBottom: 6 }}>
               {g.title}
             </div>
