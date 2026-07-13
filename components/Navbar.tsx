@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 type Props = {
   /** Variante per la home alternativa: solo le ancore esistenti in quella pagina */
   alt?: boolean;
@@ -30,31 +28,9 @@ export default function Navbar({ alt = false }: Props) {
           padding: "0 24px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <Image
-            src="/comune-ragusa.png"
-            alt="Comune di Ragusa"
-            width={42}
-            height={42}
-            style={{ height: 42, width: "auto", display: "block" }}
-          />
-          <div className="nav-ente">
-            <div
-              style={{ fontSize: 14, fontWeight: 700, letterSpacing: "-0.01em" }}
-            >
-              Comune di Ragusa
-            </div>
-            <div
-              style={{
-                fontSize: 11,
-                color: "#5d6a7a",
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}
-            >
-              Assessorato al Centro Storico
-            </div>
-          </div>
+        <div className="nav-brand">
+          <div className="nav-brand-main">Assessorato al Centro Storico</div>
+          <div className="nav-brand-sub">Comune di Ragusa</div>
         </div>
         <nav
           style={{
