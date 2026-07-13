@@ -17,15 +17,14 @@ export default function Navbar({ alt = false }: Props) {
       }}
     >
       <div
+        className="nav-inner"
         style={{
           maxWidth: 1120,
           margin: "0 auto",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 24,
           height: 64,
-          padding: "0 24px",
         }}
       >
         <div className="nav-brand">
@@ -33,10 +32,10 @@ export default function Navbar({ alt = false }: Props) {
           <div className="nav-brand-sub">Comune di Ragusa</div>
         </div>
         <nav
+          className="nav-menu"
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 22,
             fontSize: 14,
             fontWeight: 500,
           }}

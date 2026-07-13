@@ -613,6 +613,15 @@ p {
   display: none;
 }
 
+.nav-inner {
+  gap: 24px;
+  padding: 0 24px;
+}
+
+.nav-menu {
+  gap: 22px;
+}
+
 /* Brand testuale in navbar */
 .nav-brand-main {
   font-size: 15px;
@@ -630,7 +639,21 @@ p {
 }
 
 @media (max-width: 960px) {
-  /* Mobile: brand compatto + CTA breve */
+  /* Mobile: barra compatta — brand ridotto, CTA breve e piccola */
+  .nav-inner {
+    gap: 10px;
+    padding: 0 14px;
+  }
+
+  .nav-menu {
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-brand {
+    min-width: 0;
+  }
+
   .nav-brand-main {
     font-size: 12.5px;
   }
@@ -638,6 +661,26 @@ p {
   .nav-brand-sub {
     font-size: 9px;
     letter-spacing: 0.05em;
+  }
+
+  .nav-cta-ref {
+    gap: 6px;
+  }
+
+  .nav-cta-circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nav-cta-circle svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .nav-cta-pill {
+    font-size: 12.5px;
+    padding: 8px 13px;
+    white-space: nowrap;
   }
 
   .nav-cta-text-full {
