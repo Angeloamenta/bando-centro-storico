@@ -1,23 +1,32 @@
-import Navbar from "@/components/Navbar";
-import HeroAlt2 from "@/components/alt2/HeroAlt2";
-import FaqAlt2 from "@/components/alt2/FaqAlt2";
-import AssistenteEmbed from "@/components/AssistenteEmbed";
-import Footer from "@/components/Footer";
-
 /**
- * Home ufficiale — layout secondo lo schizzo approvato:
- * hero 100vh (foto, nome, titolo del bando) → FAQ a schermate → chatbot esteso.
+ * La pagina della campagna vive su /l-assessore-risponde.
+ * La root reindirizza subito lì (script inline, funziona in statico);
+ * il link è il fallback senza JavaScript.
  */
 export default function Home() {
   return (
     <>
-      <Navbar alt />
-      <main>
-        <HeroAlt2 />
-        <FaqAlt2 />
-        <AssistenteEmbed esteso bgImage="/bg/bg-orizz-12.jpg" scuro />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: 'window.location.replace("/l-assessore-risponde/");',
+        }}
+      />
+      <main
+        style={{
+          minHeight: "60vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 15,
+        }}
+      >
+        <p>
+          <a href="/l-assessore-risponde/">
+            Vai a &laquo;L&apos;Assessore Risponde&raquo; — Bando Centro
+            Storico
+          </a>
+        </p>
       </main>
-      <Footer alt />
     </>
   );
 }

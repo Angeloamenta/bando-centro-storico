@@ -408,37 +408,24 @@ export function Documenti() {
               Portale istituzionale
             </div>
           </a>
-          <div
-            style={{
-              border: "1px dashed #d3d7e0",
-              borderRadius: 2,
-              padding: 24,
-              background: "rgba(255,255,255,0.6)",
-            }}
+          <a
+            href="/documenti/avviso-pubblico-bando-centro-storico.pdf"
+            download="Avviso-Pubblico-Bando-Centro-Storico-Ragusa.pdf"
+            className="doc-card"
           >
-            <div
-              style={{
-                display: "inline-block",
-                fontSize: 11,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#272D2D",
-                background: "#e6e8ee",
-                padding: "4px 10px",
-                fontWeight: 600,
-                marginBottom: 14,
-                borderRadius: 999,
-              }}
-            >
-              In arrivo
+            <div className="badge" style={{ marginBottom: 14 }}>
+              Avviso
             </div>
-            <div style={{ fontSize: 15, fontWeight: 600, color: "#5d6a7a" }}>
+            <div style={{ fontSize: 15, fontWeight: 500, color: "#272D2D" }}>
               Avviso Pubblico
             </div>
-            <div style={{ fontSize: 13, color: "#8a8577", marginTop: 6 }}>
-              Disponibile alla pubblicazione
+            <div
+              className="mono"
+              style={{ fontSize: 12, color: "#8a8577", marginTop: 6 }}
+            >
+              scadenza · 31/10/2026
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>

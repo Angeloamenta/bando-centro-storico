@@ -23,7 +23,7 @@ export default function HomeAlternativa() {
       <main>
         <HeroAlt />
         <Faq schermate />
-        <AssistenteEmbed esteso />
+        <AssistenteEmbed />
       </main>
       <Footer alt />
     </>

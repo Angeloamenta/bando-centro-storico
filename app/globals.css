@@ -1,151 +1,178 @@
+/* Design system della landing "L'Assessore Risponde" — Bando Centro Storico, Comune di Ragusa.
+   Manrope + IBM Plex Mono (via next/font) · indigo #183059/#0f2547 · azzurro #276FBF ·
+   copper #D66853 · panna #F6F4F3 · radius 2px card, 999px pill.
+   NB: questo file riflette la versione live (public_html); i font sono iniettati da next/font. */
+
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth
 }
 
 body {
   margin: 0;
-  background: #f6f4f3 url("/map-pattern.svg") repeat;
+  background: #f6f4f3 url(/map-pattern.svg) repeat;
   background-size: 1400px 1400px;
   color: #272d2d;
   font-family: var(--font-manrope), sans-serif;
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -0.01em;
+  letter-spacing: -.01em
 }
 
 a {
-  color: #276fbf;
+  color: #276fbf
 }
 
 a:hover {
-  color: #183059;
+  color: #183059
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing: border-box
 }
 
 h1,
 h2,
 h3 {
-  text-wrap: balance;
+  text-wrap: balance
 }
 
-p,
+div,
 li,
-div {
-  text-wrap: pretty;
+p {
+  text-wrap: pretty
 }
 
 p {
   hyphens: auto;
-  -webkit-hyphens: auto;
+  -webkit-hyphens: auto
 }
 
 .mono {
-  font-family: var(--font-plex-mono), monospace;
+  font-family: var(--font-plex-mono), monospace
 }
 
-/* ===== Layout wrappers ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0
+}
+
 .wrap {
-  max-width: 1120px;
+  max-width: 1120px
+}
+
+.wrap,
+.wrap-narrow {
   margin: 0 auto;
-  padding: 88px 24px;
+  padding: 88px 24px
 }
 
 .wrap-narrow {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 88px 24px;
+  max-width: 860px
 }
 
-/* ===== Grids ===== */
 .hero-grid {
-  max-width: 1120px;
-  margin: 0 auto;
   padding: 104px 24px 96px;
-  display: grid;
   grid-template-columns: 1.5fr 1fr;
+  grid-gap: 72px;
   gap: 72px;
-  align-items: center;
+  align-items: center
 }
 
+.hero-grid,
 .stats-grid {
   max-width: 1120px;
   margin: 0 auto;
+  display: grid
+}
+
+.stats-grid {
   padding: 28px 24px;
-  display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-gap: 24px;
+  gap: 24px
 }
 
 .cose-grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 56px;
+  grid-gap: 56px;
+  gap: 56px
 }
 
 .grid-4 {
-  display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-gap: 18px
+}
+
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: 18px
 }
 
 .grid-3 {
-  display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-gap: 18px
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-gap: 24px;
+  gap: 24px
 }
 
 .timeline-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+  grid-gap: 0;
   gap: 0;
-  position: relative;
+  position: relative
 }
 
-/* ===== Hero alternativo (schizzo: 1 viewport, foto grande, titolo full-width) ===== */
 .hero-alt-inner {
   max-width: 1120px;
   margin: 0 auto;
   padding: 72px 24px 64px;
-  min-height: calc(100vh - 63px - 120px); /* navbar + strip dati */
+  min-height: calc(100vh - 63px - 120px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 56px;
-  position: relative;
+  position: relative
 }
 
 .hero-alt-top {
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-gap: 48px;
   gap: 48px;
-  align-items: center;
+  align-items: center
 }
 
 .hero-alt-photo {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid hsla(0, 0%, 100%, .14);
+  background: hsla(0, 0%, 100%, .05);
   border-radius: 2px;
-  padding: 10px;
+  padding: 10px
 }
 
 .hero-alt-name {
   font-family: var(--font-manrope), sans-serif;
   font-size: 84px;
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: -.04em;
+  line-height: 1
 }
 
 .hero-alt-surname {
-  display: block;
+  display: block
 }
 
 .hero-alt-title {
@@ -154,47 +181,44 @@ p {
   line-height: 1.08;
   margin: 0 0 20px;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em
 }
 
-@media (max-width: 960px) {
+@media (max-width:960px) {
   .hero-alt-inner {
     min-height: 0;
     gap: 40px;
-    padding: 56px 24px 56px;
+    padding: 56px 24px
   }
 
   .hero-alt-top {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 28px
   }
 
   .hero-alt-photo {
-    justify-self: start;
+    justify-self: start
   }
 
   .hero-alt-name {
-    font-size: 48px;
+    font-size: 48px
   }
 
   .hero-alt-title {
-    font-size: 38px;
+    font-size: 38px
   }
 }
 
-/* ===== Alternativa 2 (copia di lavoro, classi indipendenti) ===== */
-/* L'hero occupa ESATTAMENTE lo spazio sotto la navbar (64px fissi):
-   niente sbordi, la strip dati chiude il fold */
 .a2-hero-section {
   display: flex;
   flex-direction: column;
   height: calc(100vh - 64px);
-  background: #0f2547 url("/bg/bg-orizz-1.jpg") center / cover no-repeat;
+  background: #0f2547 url(/bg/bg-orizz-1.jpg) 50%/cover no-repeat
 }
 
-@supports (height: 100svh) {
+@supports (height:100svh) {
   .a2-hero-section {
-    height: calc(100svh - 64px);
+    height: calc(100svh - 64px)
   }
 }
 
@@ -209,107 +233,115 @@ p {
   flex-direction: column;
   justify-content: center;
   gap: clamp(24px, 4.5vh, 56px);
-  position: relative;
+  position: relative
 }
 
 .a2-hero-top {
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-gap: 48px;
   gap: 48px;
-  align-items: center;
+  align-items: center
 }
 
 .a2-hero-photo {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid hsla(0, 0%, 100%, .14);
+  background: hsla(0, 0%, 100%, .05);
   border-radius: 2px;
-  padding: 10px;
+  padding: 10px
 }
 
-/* La foto scala con l'altezza dello schermo per tenere l'hero dentro 100vh */
 .a2-hero-photo img {
   width: min(340px, 32vh) !important;
-  height: min(340px, 32vh) !important;
+  height: min(340px, 32vh) !important
 }
 
+.a2-hero-badge {
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 500;
+  color: #fff;
+  background: #d66853;
+  padding: 5px 12px;
+  border-radius: 2px;
+  margin-bottom: 26px
+}
+
+.a2-badge-mobile {
+  display: none
+}
 
 .a2-hero-name {
-  font-family: var(--font-manrope), sans-serif;
-  /* peso leggero (come i numeri della strip e delle card importi):
-     si distingue nettamente dal titolo del bando in bold */
   font-size: clamp(48px, 6.8vh, 70px);
   font-weight: 200;
-  letter-spacing: -0.03em;
+  letter-spacing: -.03em;
   line-height: 1.04;
-  white-space: nowrap;
+  white-space: nowrap
+}
+
+.a2-hero-name,
+.a2-hero-title {
+  font-family: var(--font-manrope), sans-serif
 }
 
 .a2-hero-title {
-  font-family: var(--font-manrope), sans-serif;
-  /* elemento dominante dell'hero (punto 3 dello schizzo, a tutta larghezza),
-     vincolato a larghezza E altezza viewport per restare dentro 100vh */
-  /* su 3 righe: il cap in vh tiene il blocco dentro il fold */
   font-size: clamp(44px, min(6.5vw, 6.8vh), 84px);
   line-height: 1.05;
   margin: 0 0 20px;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em
 }
 
-/* Strip dati sotto l'hero */
+.a2-hero-title-sub {
+  font-size: .74em;
+  line-height: 1.15
+}
+
 .a2-stat {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 16px
 }
 
 .a2-stat-icon {
   width: 46px;
   height: 46px;
   flex-shrink: 0;
-  display: block;
+  display: block
 }
 
 .a2-stat-value {
   font-size: 34px;
   font-weight: 200;
-  letter-spacing: -0.03em;
-  color: #ffffff;
+  letter-spacing: -.03em;
+  color: #fff
 }
 
 .a2-stat-label {
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: #8fa4c0;
-  margin-top: 6px;
+  margin-top: 6px
 }
 
-.a2-faq-section {
-  background-color: #f6f4f3;
-  background-image: url("/bg/bg-orizz-7.jpg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed; /* lo sfondo resta fermo mentre le 4 schermate scorrono */
-}
-
-/* FAQ classiche (/alternativa-2): stesso sfondo fixed della home */
+.a2-faq-section,
 .faq-classic-bg {
   background-color: #f6f4f3;
-  background-image: url("/bg/bg-orizz-7.jpg");
-  background-position: center;
+  background-image: url(/bg/bg-orizz-7.jpg);
+  background-position: 50%;
   background-size: cover;
   background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-attachment: fixed
 }
 
-@media (max-width: 960px) {
+@media (max-width:960px) {
   .faq-classic-bg {
-    /* stabile su mobile: ancorata alla viewport, non all'elemento */
+    background-image: linear-gradient(180deg, #f6f4f3 0, hsla(20, 14%, 96%, 0) 14%, hsla(20, 14%, 96%, 0) 72%, #f6f4f3), linear-gradient(hsla(20, 14%, 96%, .55), hsla(20, 14%, 96%, .55)), url(/bg/bg-orizz-7.jpg);
     background-attachment: scroll;
-    background-position: left top;
-    background-size: auto 100vh;
+    background-position: 0 0;
+    background-size: auto, auto, auto 70vh;
+    background-repeat: no-repeat
   }
 }
 
@@ -317,30 +349,29 @@ p {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid rgba(39, 45, 45, 0.08);
-  /* le ancore atterrano sotto la navbar sticky */
-  scroll-margin-top: 64px;
+  border-bottom: 1px solid rgba(39, 45, 45, .08);
+  scroll-margin-top: 64px
 }
 
-/* Indice delle categorie FAQ */
 .a2-faq-anchors {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 40px;
+  margin: 0 0 40px
 }
 
-/* Stesso pattern della CTA in navbar: cerchietto-freccia + pill */
 .a2-faq-anchor {
   text-decoration: none;
+  gap: 8px
+}
+
+.a2-faq-anchor,
+.a2-faq-anchor-circle {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: center
 }
 
 .a2-faq-anchor-circle {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   width: 26px;
   height: 26px;
@@ -348,33 +379,33 @@ p {
   border: 2px solid #d66853;
   color: #d66853;
   flex-shrink: 0;
-  transition: transform 0.15s;
+  transition: transform .15s
 }
 
 .a2-faq-anchor-circle svg {
-  display: block;
+  display: block
 }
 
 .a2-faq-anchor-pill {
   background: #d66853;
-  color: #ffffff;
+  color: #fff;
   font-size: 13.5px;
   font-weight: 600;
   padding: 8px 16px;
   border-radius: 999px;
-  transition: background 0.15s;
+  transition: background .15s
 }
 
 .a2-faq-anchor:hover .a2-faq-anchor-pill {
-  background: #c25a46;
+  background: #c25a46
 }
 
 .a2-faq-anchor:hover .a2-faq-anchor-circle {
-  transform: translateY(2px);
+  transform: translateY(2px)
 }
 
 .a2-faq-screen:last-child {
-  border-bottom: none;
+  border-bottom: none
 }
 
 .a2-faq-btn {
@@ -392,106 +423,293 @@ p {
   font-size: 21px;
   font-weight: 500;
   color: #272d2d;
-  transition: color 0.15s;
+  transition: color .15s
 }
 
 .a2-faq-btn:hover {
-  color: #276fbf;
+  color: #276fbf
 }
 
-@media (max-width: 960px) {
+@media (max-width:960px) {
   .a2-hero-section {
     height: auto;
-    /* l'immagine ha la grafica sul lato destro: su schermo verticale
-       inquadriamo quel lato invece del centro vuoto */
-    background-position: 100% center;
+    background: linear-gradient(rgba(15, 37, 71, .55), rgba(15, 37, 71, .55)), #0f2547 url(/bg/bg-orizz-1.jpg) 100% /cover no-repeat
   }
 
   .a2-hero-inner {
-    min-height: 0;
-    gap: 40px;
-    padding: 56px 24px 56px;
+    min-height: calc(100vh - 64px);
+    gap: 24px;
+    padding: 26px 24px 36px
+  }
+
+  @supports (min-height:100svh) {
+    .a2-hero-inner {
+      min-height: calc(100svh - 64px)
+    }
+  }
+
+  .a2-hero-inner>div:last-child {
+    order: -1;
+    text-align: center
   }
 
   .a2-hero-top {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .a2-hero-photo {
-    justify-self: start;
-  }
-
-  .a2-hero-name {
-    font-size: min(38px, 9vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px
   }
 
   .a2-hero-title {
-    font-size: min(38px, 7.6vw);
+    margin-bottom: 0
+  }
+
+  .a2-badge-desktop {
+    display: none
+  }
+
+  .a2-badge-mobile {
+    display: inline-block;
+    font-size: 15px;
+    margin-bottom: 12px
+  }
+
+  .stats-grid {
+    padding: 18px 24px;
+    gap: 14px 20px
+  }
+
+  .a2-hero-photo {
+    order: -1
+  }
+
+  .a2-hero-photo img {
+    width: min(58vw, 246px) !important;
+    height: min(72vw, 306px) !important
+  }
+
+  .a2-hero-name {
+    font-size: min(30px, 7vw)
+  }
+
+  .a2-hero-title {
+    font-size: min(34px, 7.8vw);
+    text-align: center
+  }
+
+  .a2-stat {
+    justify-content: center
   }
 
   .a2-faq-section {
-    /* Su mobile il fixed non funziona (iOS) e l'immagine unica stirata
-       sull'intera sezione sparirebbe: sfondo per singola schermata,
-       inquadrando i lati dove sta la grafica, alternati */
-    background-image: none;
+    background-color: #f6f4f3;
+    background-image: none
   }
 
   .a2-faq-screen {
     min-height: 0;
     padding: 8px 0;
-    /* dimensione ancorata alla viewport (non all'altezza dell'elemento):
-       aprendo/chiudendo l'accordion lo sfondo non si rizooma né si sposta */
-    background: #f6f4f3 url("/bg/bg-orizz-7.jpg") left top / auto 100vh
-      no-repeat;
+    background-image: linear-gradient(180deg, #f6f4f3 0, hsla(20, 14%, 96%, 0) 14%, hsla(20, 14%, 96%, 0) 72%, #f6f4f3), linear-gradient(hsla(20, 14%, 96%, .55), hsla(20, 14%, 96%, .55)), url(/bg/bg-orizz-7.jpg);
+    background-size: auto, auto, auto 70vh;
+    background-position: 0 0, 0 0, 0 0;
+    background-repeat: no-repeat
   }
 
-  .a2-faq-screen:nth-child(even) {
-    background-position: right top;
+  .a2-faq-screen:nth-child(2n) {
+    background-position: 0 0, 0 0, 100% 0
   }
 
-  /* Strip dati: misure compatte da mobile */
+  .a2-faq-screen {
+    border-bottom: none
+  }
+
+  .a2-faq-screen .wrap-narrow {
+    padding-top: 30px;
+    padding-bottom: 30px
+  }
+
+  .a2-faq-screen:first-child .wrap-narrow {
+    padding-top: 56px
+  }
+
+  .a2-faq-screen:last-child .wrap-narrow {
+    padding-bottom: 56px
+  }
+
   .a2-stat {
-    gap: 10px;
+    gap: 10px
   }
 
   .a2-stat-icon {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px
   }
 
   .a2-stat-value {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 400;
+    color: #fff
   }
 
   .a2-stat-label {
-    font-size: 9.5px;
-    margin-top: 3px;
+    font-size: 10.5px;
+    color: #c2d1e4;
+    margin-top: 3px
+  }
+
+  .a2-faq-anchors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 8px 10px;
+    gap: 8px 10px
+  }
+
+  .a2-faq-anchor {
+    gap: 6px
+  }
+
+  .a2-faq-anchor-circle {
+    width: 20px;
+    height: 20px;
+    border-width: 1.5px
+  }
+
+  .a2-faq-anchor-circle svg {
+    width: 9px;
+    height: 9px
+  }
+
+  .a2-faq-anchor-pill {
+    flex: 1 1;
+    text-align: center;
+    font-size: 12px;
+    padding: 10px 6px;
+    white-space: nowrap
+  }
+
+  .a2-faq-cat {
+    font-size: 26px !important
   }
 
   .a2-faq-btn {
     font-size: 17px;
-    padding: 18px 4px;
+    padding: 18px 4px
   }
 }
 
-/* ===== Hero classico (/alternativa-2) allineato alla home ===== */
 .classic-hero-bg {
-  background: #0f2547 url("/bg/bg-orizz-1.jpg") center / cover no-repeat;
+  background: #0f2547 url(/bg/bg-orizz-1.jpg) 50%/cover no-repeat
 }
 
-/* CTA nello stile delle reference: cerchietto-freccia + pill */
-.ref-cta {
-  text-decoration: none;
+.classic-hero-name {
+  font-size: 38px
+}
+
+.assist-section {
+  background: linear-gradient(rgba(15, 37, 71, .5), rgba(15, 37, 71, .5)), #f6f4f3 url(/bg/bg-orizz-12.jpg) 50% /cover no-repeat;
+  border-top: 1px solid rgba(39, 45, 45, .08);
+  min-height: 100vh;
+  display: flex;
+  align-items: center
+}
+
+@supports (min-height:100svh) {
+  .assist-section {
+    min-height: 100svh
+  }
+}
+
+.assist-wrap {
+  width: 100%
+}
+
+.assist-iframe {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff
+}
+
+@media (max-width:960px) {
+  .assist-section {
+    background: none;
+    min-height: 0;
+    display: block
+  }
+
+  .assist-section .wrap-narrow {
+    max-width: none;
+    padding: 0
+  }
+
+  .assist-iframe {
+    height: 100vh;
+    border-radius: 0
+  }
+
+  @supports (height:100svh) {
+    .assist-iframe {
+      height: 100svh
+    }
+  }
+}
+
+.sec-esteso {
+  min-height: 100vh;
+  display: flex;
+  align-items: center
+}
+
+@supports (min-height:100svh) {
+  .sec-esteso {
+    min-height: 100svh
+  }
+}
+
+.circle-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #d66853;
+  color: #d66853;
+  flex-shrink: 0
+}
+
+.circle-arrow svg {
+  display: block
+}
+
+@media (max-width:960px) {
+  .circle-arrow {
+    width: 20px;
+    height: 20px;
+    border-width: 1.5px
+  }
+
+  .circle-arrow svg {
+    width: 9px;
+    height: 9px
+  }
+}
+
+.ref-cta {
+  text-decoration: none;
+  gap: 10px
+}
+
+.ref-cta,
+.ref-cta-circle {
+  display: inline-flex;
+  align-items: center
 }
 
 .ref-cta-circle {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   width: 30px;
   height: 30px;
@@ -499,84 +717,85 @@ p {
   border: 2px solid #d66853;
   color: #d66853;
   flex-shrink: 0;
-  transition: transform 0.2s;
+  transition: transform .2s
 }
 
 .ref-cta-pill {
   background: #d66853;
-  color: #ffffff;
+  color: #fff;
   font-weight: 600;
   font-size: 15px;
   padding: 12px 24px;
   border-radius: 999px;
-  transition: background 0.2s;
+  transition: background .2s
 }
 
 .ref-cta:hover .ref-cta-pill {
-  background: #c25a46;
+  background: #c25a46
 }
 
 .ref-cta:hover .ref-cta-circle {
-  transform: translateX(2px);
+  transform: translateX(2px)
 }
 
 .ref-cta-pill-ghost {
   background: #276fbf;
-  color: #ffffff;
+  color: #fff
 }
 
 .ref-cta:hover .ref-cta-pill-ghost {
-  background: #183059;
+  background: #183059
 }
 
-@media (max-width: 960px) {
+@media (max-width:960px) {
   .classic-hero-bg {
-    background-position: 100% center;
+    background: linear-gradient(rgba(15, 37, 71, .55), rgba(15, 37, 71, .55)), #0f2547 url(/bg/bg-orizz-1.jpg) 100% /cover no-repeat
   }
 }
 
-/* ===== Typography ===== */
 .hero-title {
-  font-family: var(--font-manrope), sans-serif;
   font-size: 64px;
   line-height: 1;
   margin: 0 0 24px;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em
+}
+
+.h2,
+.hero-title {
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 700
 }
 
 .h2 {
-  font-family: var(--font-manrope), sans-serif;
   font-size: 46px;
   margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  letter-spacing: -.04em;
+  line-height: 1.02
 }
 
-/* ===== Nav ===== */
 .nav-link {
   text-decoration: none;
   color: #272d2d;
   padding: 8px 2px;
-  transition: color 0.15s;
+  transition: color .15s
 }
 
 .nav-link:hover {
-  color: #276fbf;
+  color: #276fbf
 }
 
-/* CTA navbar in stile campagna social: cerchietto-freccia + pill azzurra */
 .nav-cta-ref {
   text-decoration: none;
+  gap: 10px
+}
+
+.nav-cta-circle,
+.nav-cta-ref {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  align-items: center
 }
 
 .nav-cta-circle {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   width: 28px;
   height: 28px;
@@ -584,119 +803,117 @@ p {
   border: 2px solid #d66853;
   color: #d66853;
   flex-shrink: 0;
-  transition: transform 0.2s;
+  transition: transform .2s
 }
 
 .nav-cta-circle svg {
-  display: block;
+  display: block
 }
 
 .nav-cta-pill {
   background: #276fbf;
-  color: #ffffff;
+  color: #fff;
   padding: 9px 18px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 14px;
-  transition: background 0.2s;
+  transition: background .2s
 }
 
 .nav-cta-ref:hover .nav-cta-pill {
-  background: #183059;
+  background: #183059
 }
 
 .nav-cta-ref:hover .nav-cta-circle {
-  transform: translateX(2px);
+  transform: translateX(2px)
 }
 
 .nav-cta-text-short {
-  display: none;
+  display: none
 }
 
 .nav-inner {
   gap: 24px;
-  padding: 0 24px;
+  padding: 0 24px
 }
 
 .nav-menu {
-  gap: 22px;
+  gap: 22px
 }
 
-/* Brand testuale in navbar */
 .nav-brand-main {
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: -.01em;
+  line-height: 1.15
 }
 
 .nav-brand-sub {
   font-size: 11px;
   color: #5d6a7a;
-  letter-spacing: 0.07em;
+  letter-spacing: .07em;
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 2px
 }
 
-@media (max-width: 960px) {
-  /* Mobile: barra compatta — brand ridotto, CTA breve e piccola */
+@media (max-width:960px) {
   .nav-inner {
     gap: 10px;
-    padding: 0 14px;
+    padding: 0 14px
   }
 
   .nav-menu {
     gap: 0;
-    flex-shrink: 0;
+    flex-shrink: 0
   }
 
   .nav-brand {
-    min-width: 0;
+    min-width: 0
   }
 
   .nav-brand-main {
-    font-size: 12.5px;
+    font-size: 12.5px
   }
 
   .nav-brand-sub {
     font-size: 9px;
-    letter-spacing: 0.05em;
+    letter-spacing: .05em
   }
 
   .nav-cta-ref {
-    gap: 6px;
+    gap: 6px
   }
 
   .nav-cta-circle {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
+    border-width: 1.5px
   }
 
   .nav-cta-circle svg {
-    width: 11px;
-    height: 11px;
+    width: 9px;
+    height: 9px
   }
 
   .nav-cta-pill {
     font-size: 12.5px;
     padding: 8px 13px;
-    white-space: nowrap;
+    white-space: nowrap
   }
 
   .nav-cta-text-full {
-    display: none;
+    display: none
   }
 
   .nav-cta-text-short {
-    display: inline;
+    display: inline
   }
 }
 
-/* ===== Buttons ===== */
 .btn-copper {
   text-decoration: none;
   background: #d66853;
-  color: #ffffff;
+  color: #fff;
   font-weight: 600;
   padding: 15px 28px;
   border-radius: 999px;
@@ -704,87 +921,83 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  transition: transform 0.2s, background 0.2s;
+  transition: transform .2s, background .2s
 }
 
 .btn-copper:hover {
   background: #c25a46;
-  color: #ffffff;
-  transform: translateY(-1px);
+  color: #fff;
+  transform: translateY(-1px)
 }
 
 .btn-ghost {
   text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+  border: 1px solid hsla(0, 0%, 100%, .35);
+  color: #fff;
   font-weight: 500;
   padding: 15px 28px;
   border-radius: 999px;
   font-size: 15px;
-  transition: background 0.2s;
+  transition: background .2s
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background: hsla(0, 0%, 100%, .1);
+  color: #fff
 }
 
-/* ===== Cards ===== */
 .card {
-  background: #ffffff;
-  border: 1px solid rgba(39, 45, 45, 0.16);
+  background: #fff;
+  border: 1px solid rgba(39, 45, 45, .16);
   border-radius: 2px;
   padding: 26px;
-  transition: border-color 0.2s;
+  transition: border-color .2s
 }
 
 .card:hover {
-  border-color: #d66853;
+  border-color: #d66853
 }
 
-/* Su sfondo copper l'hover copper sarebbe invisibile: usa l'indigo */
 #domanda .card:hover {
-  border-color: #183059;
+  border-color: #183059
 }
 
 .doc-card {
   text-decoration: none;
-  background: #ffffff;
-  border: 1px solid rgba(39, 45, 45, 0.16);
+  background: #fff;
+  border: 1px solid rgba(39, 45, 45, .16);
   border-radius: 2px;
   padding: 24px;
   display: block;
-  transition: border-color 0.2s;
+  transition: border-color .2s
 }
 
 .doc-card:hover {
-  border-color: #d66853;
+  border-color: #d66853
 }
 
 .badge {
   display: inline-block;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #fff;
   background: #d66853;
   padding: 4px 10px;
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: 999px
 }
 
-/* ===== Timeline ===== */
 .timeline-item {
   padding: 0 18px 0 16px;
-  border-left: 1px solid rgba(255, 255, 255, 0.16);
-  transition: border-color 0.2s;
+  border-left: 1px solid hsla(0, 0%, 100%, .16);
+  transition: border-color .2s
 }
 
 .timeline-item:hover {
-  border-color: #d66853;
+  border-color: #d66853
 }
 
-/* ===== FAQ ===== */
 .faq-btn {
   width: 100%;
   display: flex;
@@ -800,62 +1013,60 @@ p {
   font-size: 17px;
   font-weight: 500;
   color: #272d2d;
-  transition: color 0.15s;
+  transition: color .15s
 }
 
 .faq-btn:hover {
-  color: #276fbf;
+  color: #276fbf
 }
 
-/* FAQ a schermate (home alternativa): una categoria per viewport */
 .faq-screen {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid rgba(39, 45, 45, 0.08);
+  border-bottom: 1px solid rgba(39, 45, 45, .08)
 }
 
 .faq-screen:last-child {
-  border-bottom: none;
+  border-bottom: none
 }
 
 .faq-btn-xl {
   font-size: 21px;
-  padding: 26px 4px;
+  padding: 26px 4px
 }
 
-@media (max-width: 960px) {
+@media (max-width:960px) {
   .faq-screen {
     min-height: 0;
-    padding: 8px 0;
+    padding: 8px 0
   }
 
   .faq-btn-xl {
     font-size: 17px;
-    padding: 18px 4px;
+    padding: 18px 4px
   }
 }
 
-/* ===== Chat ===== */
 .chat-input {
-  flex: 1;
+  flex: 1 1;
   border: 1px solid #d3d7e0;
   border-radius: 999px;
   padding: 12px 18px;
   font-size: 15px;
   font-family: var(--font-manrope), sans-serif;
   outline: none;
-  background: #ffffff;
+  background: #fff
 }
 
 .chat-input:focus {
   border-color: #276fbf;
-  box-shadow: 0 0 0 3px rgba(39, 111, 191, 0.15);
+  box-shadow: 0 0 0 3px rgba(39, 111, 191, .15)
 }
 
 .chat-send {
   background: #183059;
-  color: #ffffff;
+  color: #fff;
   border: none;
   border-radius: 999px;
   padding: 12px 26px;
@@ -863,85 +1074,122 @@ p {
   font-weight: 600;
   cursor: pointer;
   font-family: var(--font-manrope), sans-serif;
-  transition: background 0.2s;
+  transition: background .2s
 }
 
 .chat-send:hover {
-  background: #276fbf;
+  background: #276fbf
 }
 
-/* ===== Footer ===== */
 .footer-link {
   text-decoration: none;
   color: #c2d1e4;
-  transition: color 0.15s;
+  transition: color .15s
 }
 
+.bot-fab,
 .footer-link:hover {
-  color: #ffffff;
+  color: #fff
 }
 
-/* ===== Responsive (mobile) — il design desktop resta invariato ===== */
-@media (max-width: 960px) {
+.bot-fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #d66853;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(15, 37, 71, .28);
+  transition: background .2s, transform .25s, opacity .25s;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none
+}
+
+.bot-fab-visibile {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto
+}
+
+.bot-fab:hover {
+  background: #c25a46;
+  color: #fff;
+  transform: translateY(-2px)
+}
+
+.bot-fab svg {
+  display: block
+}
+
+@media (max-width:960px) {
+  .bot-fab {
+    width: 52px;
+    height: 52px;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px))
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 48px;
-    padding: 72px 24px 64px;
+    padding: 72px 24px 64px
   }
 
   .hero-title {
-    /* limitato anche in vw: i segmenti nowrap non sbordano sugli schermi stretti */
-    font-size: min(42px, 7.6vw);
+    font-size: min(34px, 7.8vw)
   }
 
-  /* Documenti: il contain su schermo stretto ridurrebbe lo sfondo a una striscia */
+  .classic-hero-name {
+    font-size: min(26px, 7vw)
+  }
+
   #documenti {
     background-size: cover !important;
-    background-position: right center !important;
+    background-position: 100% !important
   }
 
   .h2 {
-    font-size: 34px;
+    font-size: 34px
   }
 
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr)
   }
 
   .cose-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 24px
   }
 
-  .grid-4 {
-    grid-template-columns: 1fr;
-  }
-
-  .grid-3 {
-    grid-template-columns: 1fr;
-  }
-
-  .grid-2 {
-    grid-template-columns: 1fr;
+  .cose-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .timeline-grid {
+    grid-template-columns: 1fr
   }
 
   .timeline-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 32px
   }
 
   .wrap,
   .wrap-narrow {
-    padding: 64px 24px;
+    padding: 64px 24px
   }
 
   .nav-links-desktop {
-    display: none !important;
+    display: none !important
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width:560px) {
   .hero-title {
-    font-size: 36px;
+    font-size: 36px
   }
 }

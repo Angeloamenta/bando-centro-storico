@@ -57,6 +57,7 @@ export default function AssessorePhoto({
         height: size,
         borderRadius: radius,
         objectFit: "cover",
+        objectPosition: "center top",
       }}
       onError={() => setError(true)}
     />

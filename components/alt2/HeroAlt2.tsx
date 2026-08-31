@@ -24,8 +24,9 @@ const stats = [
 ];
 
 /**
- * Clone di HeroAlt per la pagina di lavoro /alternativa-2.
- * Classi CSS proprie (a2-*) per non impattare /alternativa.
+ * Hero della home. Desktop: nome+badge a sinistra, foto a destra, titolo
+ * del bando a tutta larghezza sotto, strip dati in chiusura.
+ * Mobile: composizione a manifesto centrata (targa → titolo → foto → nome).
  */
 export default function HeroAlt2() {
   return (
@@ -39,22 +40,9 @@ export default function HeroAlt2() {
       }}
     >
       <div className="a2-hero-inner">
-        {/* Riga alta: 2 (nome/titolo) + 1 (foto grande) */}
         <div className="a2-hero-top">
           <div>
-            {/* Evidenziatore copper come nelle grafiche della campagna */}
-            <div
-              style={{
-                display: "inline-block",
-                fontSize: 17,
-                fontWeight: 500,
-                color: "#ffffff",
-                background: "#D66853",
-                padding: "5px 12px",
-                borderRadius: 2,
-                marginBottom: 26,
-              }}
-            >
+            <div className="a2-hero-badge a2-badge-desktop">
               L.R. 61/81 · Settori 1–6
             </div>
             <div className="a2-hero-name">Giovanni Gurrieri</div>
@@ -79,41 +67,20 @@ export default function HeroAlt2() {
           </div>
         </div>
 
-        {/* 3: titolo del bando a tutta larghezza */}
         <div>
+          <div className="a2-hero-badge a2-badge-mobile">
+            L.R. 61/81 · Settori 1–6
+          </div>
           <h1 className="a2-hero-title">
             <span style={{ color: "#D66853" }}>Bando Centro Storico</span>
             <br />
-            Contributi per il recupero{" "}
-            <span style={{ whiteSpace: "nowrap" }}>
-              dell&apos;edilizia abitativa
+            <span className="a2-hero-title-sub">
+              Contributi per il recupero{" "}
+              <span style={{ whiteSpace: "nowrap" }}>
+                dell&apos;edilizia abitativa
+              </span>
             </span>
           </h1>
-          {/* CTA nascoste temporaneamente — da sistemare in seguito
-          <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <a href="#assistente" className="btn-copper">
-              Verifica se rientri{" "}
-              <span
-                style={{
-                  display: "inline-flex",
-                  width: 22,
-                  height: 22,
-                  borderRadius: "50%",
-                  background: "#ffffff",
-                  color: "#D66853",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 14,
-                }}
-              >
-                →
-              </span>
-            </a>
-            <a href="#faq" className="btn-ghost">
-              Leggi le FAQ
-            </a>
-          </div>
-          */}
         </div>
       </div>
 

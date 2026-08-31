@@ -53,7 +53,7 @@ export const faqData: FaqGroup[] = [
       },
       {
         q: "Quando scade?",
-        a: "La scadenza sarà fissata da un Avviso Pubblico ancora da pubblicare. Conviene preparare i documenti fin da ora.",
+        a: "Le domande vanno presentate entro il termine perentorio del 31 ottobre 2026, via PEC. Conviene preparare i documenti per tempo.",
       },
       {
         q: "Che documenti servono?",
@@ -99,8 +99,8 @@ export const steps = [
   },
   {
     n: "2",
-    title: "Attendi l'Avviso Pubblico",
-    text: "La scadenza sarà fissata alla pubblicazione.",
+    title: "Rispetta la scadenza",
+    text: "Le domande vanno inviate entro il 31 ottobre 2026.",
   },
   {
     n: "3",
@@ -115,7 +115,7 @@ export const steps = [
 ];
 
 export const timeline = [
-  { n: "1", title: "Avviso Pubblico", text: "Apertura e scadenza delle domande." },
+  { n: "1", title: "Avviso Pubblico", text: "Domande entro il 31 ottobre 2026." },
   { n: "2", title: "Istruttoria", text: "60 giorni." },
   {
     n: "3",

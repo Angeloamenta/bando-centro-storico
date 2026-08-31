@@ -12,6 +12,7 @@ import {
 } from "@/components/Sections";
 import Faq from "@/components/Faq";
 import AssistenteEmbed from "@/components/AssistenteEmbed";
+import BotFab from "@/components/BotFab";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -34,11 +35,12 @@ export default function HomeAlternativa2() {
         <ComeFareDomanda />
         <Tempistiche />
         <Faq />
-        <AssistenteEmbed esteso bgImage="/bg/bg-orizz-12.jpg" scuro />
+        <AssistenteEmbed />
         <Documenti />
         <Contatti />
       </main>
       <Footer />
+      <BotFab />
     </>
   );
 }

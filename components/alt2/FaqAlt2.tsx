@@ -117,6 +117,7 @@ export default function FaqAlt2() {
               0{gi + 1} / 0{faqData.length}
             </div>
             <h3
+              className="a2-faq-cat"
               style={{
                 fontFamily: "var(--font-manrope), sans-serif",
                 fontSize: 38,
